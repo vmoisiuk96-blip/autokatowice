@@ -307,7 +307,7 @@ const isBlk=b=>b.status==='blocked';
 const who=b=>isBlk(b)?'Блок: '+(b.blockReason||'без причини'):(b.client?.name||'Без імені');
 const stName=k=>(STATUS.find(s=>s[0]===k)||['',k])[1];
 const DEF={discounts:[{min:3,pct:10},{min:7,pct:20}],monthDays:30,
-  places:[{id:'office',name:'Biuro – ul. Bażantów 26/80, Katowice',fee:0},{id:'airport',name:'Lotnisko Katowice-Pyrzowice',fee:100},{id:'city',name:'Adres w Katowicach',fee:50},{id:'other',name:'Inne miejsce (wg uzgodnienia)',fee:0}],
+  places:[{id:'office',name:'Biuro – ul. Bażantów 26, Katowice',fee:0},{id:'airport',name:'Lotnisko Katowice-Pyrzowice',fee:100},{id:'city',name:'Adres w Katowicach',fee:50},{id:'other',name:'Inne miejsce (wg uzgodnienia)',fee:0}],
   city:'Katowice',account:'',deposit:1000,limit:'bez limitu',term:'przy wydaniu pojazdu',acDefault:'NIE',assistDefault:'NIE'};
 let S=structuredClone(DEF),cars=[],bks=[],tpl=null;
 

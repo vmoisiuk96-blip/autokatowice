@@ -12,7 +12,7 @@
 <meta property="og:description" content="Kombi z automatem lub manualem, bez limitu km. Odbiór w biurze, na lotnisku Katowice-Pyrzowice lub pod Twoim adresem. Sprawdź wolne auta i zarezerwuj online.">
 <meta property="og:image" content="https://autokatowice.pl/img/SK8L769_1.jpg">
 <meta property="og:locale" content="pl_PL">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutoRental", "name": "VM Auto Partner — Wynajem Aut Katowice", "url": "https://autokatowice.pl/", "logo": "https://autokatowice.pl/img/logo.jpg", "image": "https://autokatowice.pl/img/SK8L769_1.jpg", "telephone": "+48696446106", "priceRange": "od 100 zł/doba", "address": {"@type": "PostalAddress", "streetAddress": "ul. Bażantów 26/80", "postalCode": "40-668", "addressLocality": "Katowice", "addressCountry": "PL"}, "areaServed": ["Katowice", "Lotnisko Katowice-Pyrzowice", "Śląsk"], "availableLanguage": ["pl", "uk", "en"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutoRental", "name": "VM Auto Partner — Wynajem Aut Katowice", "url": "https://autokatowice.pl/", "logo": "https://autokatowice.pl/img/logo.jpg", "image": "https://autokatowice.pl/img/SK8L769_1.jpg", "telephone": "+48696446106", "priceRange": "od 100 zł/doba", "address": {"@type": "PostalAddress", "streetAddress": "ul. Bażantów 26", "postalCode": "40-668", "addressLocality": "Katowice", "addressCountry": "PL"}, "areaServed": ["Katowice", "Lotnisko Katowice-Pyrzowice", "Śląsk"], "availableLanguage": ["pl", "uk", "en"]}</script>
 <link rel="icon" type="image/png" href="img/icon64.png">
 <link rel="apple-touch-icon" href="img/icon180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -194,7 +194,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
   <div><h2 data-t="contactTitle"></h2><a class="big" id="telBig" href="tel:+48696446106">+48 696 446 106</a>
     <div class="msgr"><a id="waL" href="https://wa.me/48696446106">WhatsApp</a><a id="tgL" href="https://t.me/+48696446106">Telegram</a></div>
     <p data-t="contactHours"></p><p><a id="mailL" href="mailto:moisiuk.autopartner@gmail.com" style="color:#fff">moisiuk.autopartner@gmail.com</a></p></div>
-  <div><h3 data-t="addrTitle" style="font-size:20px"></h3><p id="addr">ul. Bażantów 26/80, 40-668 Katowice</p><p data-t="addrNote"></p></div>
+  <div><h3 data-t="addrTitle" style="font-size:20px"></h3><p id="addr">ul. Bażantów 26, 40-668 Katowice</p><p data-t="addrNote"></p></div>
   <div><h3 data-t="langsTitle" style="font-size:20px"></h3><p data-t="langsP"></p></div>
 </div></section>
 <footer><div class="wrap"><span>© <span id="yr"></span> Wynajem Aut Katowice · NIP 9542914505</span><span data-t="rodo"></span><a href="admin.html" style="color:#ffffff55">Panel</a></div></footer>
@@ -372,8 +372,8 @@ eMissing:'Enter your full name and phone number.',eConsent:'Tick the consent box
 dTitle:'Thank you!',dText:'The dates are held for you. We will call {p} to confirm the booking.',dOk:'Done',days1:'day',days2:'days',days5:'days'}};
 const FUEL={uk:{'benzyna':'бензин','olej napędowy':'дизель','hybryda (diesel)':'гібрид (дизель)','hybryda (benzyna)':'гібрид (бензин)',kombi:'універсал'},en:{'benzyna':'petrol','olej napędowy':'diesel','hybryda (diesel)':'diesel hybrid','hybryda (benzyna)':'petrol hybrid',kombi:'estate'}};
 const tr=v=>(FUEL[L]&&FUEL[L][v])||v;
-const PLACE_T={uk:{office:'Офіс – вул. Bażantów 26/80, Катовіце',airport:'Аеропорт Катовіце-Пижовіце',city:'Адреса в Катовіце',other:'Інше місце (за домовленістю)'},
-  en:{office:'Office – ul. Bażantów 26/80, Katowice',airport:'Katowice Airport (Pyrzowice)',city:'Address in Katowice',other:'Other place (by arrangement)'}};
+const PLACE_T={uk:{office:'Офіс – вул. Bażantów 26, Катовіце',airport:'Аеропорт Катовіце-Пижовіце',city:'Адреса в Катовіце',other:'Інше місце (за домовленістю)'},
+  en:{office:'Office – ul. Bażantów 26, Katowice',airport:'Katowice Airport (Pyrzowice)',city:'Address in Katowice',other:'Other place (by arrangement)'}};
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -388,7 +388,7 @@ const fill=(s,o)=>s.replace(/\{(\w+)\}/g,(m,k)=>o[k]??'');
 let L='pl';try{L=/bot|crawl|spider|slurp|google|bing|yandex|lighthouse/i.test(navigator.userAgent)?'pl':localStorage.getItem('lang')||(/^(uk|ru)/.test(navigator.language)?'uk':/^pl/.test(navigator.language)?'pl':/^en/.test(navigator.language)?'en':'pl')}catch(e){}
 const t=k=>T[L][k]??T.pl[k];
 const dw=n=>L==='en'?(n===1?t('days1'):t('days2')):(n===1?t('days1'):(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?t('days2'):t('days5'));
-let S={discounts:[{min:3,pct:10},{min:7,pct:20}],monthDays:30,places:[{id:'office',name:'Biuro – ul. Bażantów 26/80, Katowice',fee:0},{id:'airport',name:'Lotnisko Katowice-Pyrzowice',fee:100},{id:'city',name:'Adres w Katowicach',fee:50},{id:'other',name:'Inne miejsce (wg uzgodnienia)',fee:0}],phone:'+48 696 446 106',email:'moisiuk.autopartner@gmail.com',address:'ul. Bażantów 26/80, 40-668 Katowice'};
+let S={discounts:[{min:3,pct:10},{min:7,pct:20}],monthDays:30,places:[{id:'office',name:'Biuro – ul. Bażantów 26, Katowice',fee:0},{id:'airport',name:'Lotnisko Katowice-Pyrzowice',fee:100},{id:'city',name:'Adres w Katowicach',fee:50},{id:'other',name:'Inne miejsce (wg uzgodnienia)',fee:0}],phone:'+48 696 446 106',email:'moisiuk.autopartner@gmail.com',address:'ul. Bażantów 26, 40-668 Katowice'};
 let cars=[],busy=null,q=null;
 const placeName=p=>(PLACE_T[L]&&PLACE_T[L][p.id])||p.name;
 
