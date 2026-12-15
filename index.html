@@ -411,8 +411,8 @@ function applyLang(){
 }
 $('#langs').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;L=b.dataset.l;try{localStorage.setItem('lang',L)}catch(e){}applyLang()});
 
-const PH={SK3M441:5,SK5L044:5,SK6M345:5,SK7M216:5,SK8L769:5};
-const CAR_COL={SK8L769:'#d9dde2',SK6M345:'#2b3138',SK7M216:'#8f99a3',SK3M441:'#eef1f4',SK5L044:'#4a5560'};
+const PH={SK3M441:5,SK5L044:5,SK6M345:5,SK1N747:5,SK8L769:5};
+const CAR_COL={SK8L769:'#d9dde2',SK6M345:'#2b3138',SK1N747:'#8f99a3',SK3M441:'#eef1f4',SK5L044:'#4a5560'};
 const carSvg=c=>{const col=CAR_COL[c.id]||'#c9d1d9';return `<svg viewBox="0 0 640 200" aria-hidden="true"><ellipse cx="320" cy="184" rx="280" ry="9" fill="#000" opacity=".14"/><path d="M40 140 Q36 112 66 104 L150 94 Q190 58 250 48 L470 46 Q520 48 556 92 L596 100 Q614 104 614 128 L612 150 Q610 158 600 158 L52 158 Q42 158 40 140Z" fill="${col}" stroke="#10141822" stroke-width="2"/><path d="M176 96 Q206 66 252 60 L330 58 L330 96Z M346 58 L462 58 Q496 60 524 94 L346 96Z" fill="#1d252d" opacity=".85"/><rect x="560" y="110" width="44" height="12" rx="6" fill="#ffd84a"/><g fill="#101418"><circle cx="150" cy="158" r="30"/><circle cx="504" cy="158" r="30"/></g><g fill="#9aa5b1"><circle cx="150" cy="158" r="13"/><circle cx="504" cy="158" r="13"/></g></svg>`};
 
 const carName=c=>(c.brand==='MERCEDES-BENZ'?'Mercedes-Benz':c.brand==='TOYOTA'?'Toyota':c.brand)+' '+(c.model||'');

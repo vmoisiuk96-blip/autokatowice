@@ -168,6 +168,10 @@ td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
 .sheet{background:var(--bg);border-radius:18px;width:min(1100px,100%);box-shadow:0 20px 60px #0005}
 .sh-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:-24px;background:var(--bg);border-radius:18px 18px 0 0;z-index:2}
 .sh-top h2{font-size:22px;margin-right:auto}
+.reqbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px;padding:14px 16px;border-radius:14px;background:#fff6d6;border:2px solid #f5c400;font-weight:600}
+.reqbar span{flex:1 1 220px}
+.reqbar button{padding:12px 18px;font-size:16px;font-weight:800;border-radius:12px}
+.reqbar .acc{background:#1f9d55;color:#fff;border-color:#1f9d55}
 .ed{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;padding:20px}
 @media(max-width:860px){.ed{grid-template-columns:1fr}}
 .ed fieldset{border:0;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
@@ -461,6 +465,7 @@ function openEditor(b){
   $('#sheet').innerHTML=`<div class="sh-top"><h2 id="edTitle"></h2>
     ${b.id?`<button id="delBk">Видалити</button>`:''}<button id="closeEd">Закрити</button></div>
   <form class="ed" id="edForm"><div>
+    ${b.id&&b.status==='request'?`<div class="reqbar" id="reqbar"><span>Нова заявка${b.source==='web'?' з сайту':''}. Перевірте дані й натисніть «Прийняти».</span><button type="button" class="acc" id="accBk">✓ Прийняти</button><button type="button" id="rejBk">✕ Відхилити</button></div>`:''}
     <fieldset><legend>Авто і період</legend>
       ${field('from','Забрати','datetime-local')}${field('to','Повернути','datetime-local')}
       <label class="w2">Авто<select data-k="carId" id="carSel"></select></label>
@@ -499,6 +504,9 @@ function openEditor(b){
   $('#edForm').addEventListener('input',onEdInput);$('#edForm').addEventListener('change',onEdInput);
   $('#edForm').addEventListener('submit',e=>{e.preventDefault();saveBk()});
   $('#closeEd').onclick=closeOv;
+  const setSt=async st=>{const prev=cur.status;cur.status=st;const s=$('#edForm [data-k=status]');if(s)s.value=st;if(await saveBk()){const rb=$('#reqbar');if(rb)rb.remove();$('#edMsg').textContent=(st==='confirmed'?'Заявку прийнято':'Заявку відхилено')+(cur.nr&&st==='confirmed'?' · '+cur.nr:'');applyMode&&applyMode()}else{cur.status=prev;if(s)s.value=prev}};
+  if($('#accBk'))$('#accBk').onclick=()=>setSt('confirmed');
+  if($('#rejBk'))$('#rejBk').onclick=()=>{if(confirm('Відхилити заявку? Авто знову стане вільним на ці дати.'))setSt('cancelled')};
   $('#openC').onclick=async()=>{if(!cur.id||JSON.stringify(cur)!==orig){const ok=await saveBk();if(!ok)return}openContract(cur)};
   const del=$('#delBk');if(del)del.onclick=async()=>{if(del.dataset.sure){try{await dbx(sb.from('bookings').delete().eq('id',cur.id));await loadAll();closeOv()}catch(err){$('#edMsg').textContent='Помилка: '+(err.message||err.code)}}else{del.dataset.sure=1;del.textContent='Точно видалити?';del.style.color='var(--bad)'}};
 }
